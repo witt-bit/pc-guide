@@ -290,21 +290,38 @@ def detect() -> list[dict]:
 
 
 def read_chrome_roots(profile: str) -> dict:
-    bookmark = CHROME_DATA_DIR / profile / "Bookmarks"
-    if not bookmark.is_file():
-        raise RuntimeError(f"找不到 Chrome 书签文件: {bookmark}")
+    directory = CHROME_DATA_DIR / profile
+    # 新版 Chrome（约 140+）登录账号后会把书签改成账号书签 AccountBookmarks，
+    # 本地 Bookmarks 文件随之消失，再退一步用上一版 Bookmarks.bak。
+    candidates = [
+        directory / "Bookmarks",
+        directory / "AccountBookmarks",
+        directory / "Bookmarks.bak",
+    ]
 
-    with bookmark.open(encoding="utf-8") as f:
-        data = json.load(f)
+    for bookmark in candidates:
+        if not bookmark.is_file():
+            continue
+        with bookmark.open(encoding="utf-8") as f:
+            data = json.load(f)
 
-    roots = data.get("roots") or {}
-    bar = (roots.get("bookmark_bar") or {}).get("children") or []
-    other = (roots.get("other") or {}).get("children") or []
+        roots = data.get("roots") or {}
+        bar = (roots.get("bookmark_bar") or {}).get("children") or []
+        other = (roots.get("other") or {}).get("children") or []
 
-    if not bar and not other:
-        raise RuntimeError("Chrome 书签栏与其他书签都为空，跳过以免清空目标浏览器")
+        if not bar and not other:
+            continue
 
-    return {"bookmark_bar": bar, "other": other}
+        if bookmark.name != "Bookmarks":
+            logger.info(
+                "Chrome 书签已改成账号书签，使用 %s 作为数据源", bookmark.name
+            )
+        return {"bookmark_bar": bar, "other": other}
+
+    raise RuntimeError(
+        "找不到 Chrome 书签文件，已尝试: %s（检查 Chrome 是否登录账号、权限是否足够）"
+        % "、".join(str(p) for p in candidates)
+    )
 
 
 def canonical(nodes) -> list:
