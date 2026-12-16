@@ -259,3 +259,6 @@ gradle-app.setting
 .obsidian/
 *.bak
 *.bak.*
+
+# LLVM profile 运行时产物
+*.profraw
