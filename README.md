@@ -49,7 +49,7 @@ chmod +x bookmark-sync.sh
 ### (2).使用
 
 > 同步到本机安装的 Safari、Brave、Microsoft Edge、Chromium、Vivaldi、Opera、
-> Chrome Canary、ego lite；没装的浏览器自动跳过
+> Chrome Canary、ego lite、Yandex；没装的浏览器自动跳过
 
 ```shell
 # 看看本机装了哪些浏览器

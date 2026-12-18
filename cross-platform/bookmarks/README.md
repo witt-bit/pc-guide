@@ -3,7 +3,7 @@
 把 Chrome 的书签同步到本机安装的其他浏览器，配合 crontab 定时自动执行。
 
 Chrome 是唯一数据源，其他浏览器都是同步目标：Brave、Microsoft Edge、Chromium、
-Vivaldi、Opera、Chrome Canary、ego lite、Safari。
+Vivaldi、Opera、Chrome Canary、ego lite、Yandex、Safari。
 
 每次运行都会自动探测本机装了哪些浏览器，只处理「已安装 + 有 profile 目录」的目标，
 没装的浏览器自动跳过，不需要维护配置。浏览器还没生成过 `Bookmarks` 文件（从没存过
@@ -69,7 +69,7 @@ bash -n bookmark-sync.sh && ./bookmark-sync.sh detect
 ```
 
 可选的浏览器 key（`detect` 会列出本机实际可用的）：`safari`、`brave`、`edge`、
-`chromium`、`vivaldi`、`opera`、`chrome_canary`、`ego_lite`。写错会报错并提示可用列表，退出码 `1`。
+`chromium`、`vivaldi`、`opera`、`chrome_canary`、`ego_lite`、`yandex`。写错会报错并提示可用列表，退出码 `1`。
 
 也可以直接调 Python 主程序（调试时方便，参数完全一样）。因为它是内嵌的，用管道把
 文件里的载荷喂给 python 即可：
@@ -179,6 +179,7 @@ cron 需要在「系统设置 → 隐私与安全性 → 完全磁盘访问权�
 | Opera | `~/Library/Application Support/com.operasoftware.Opera/Bookmarks` |
 | Chrome Canary | `~/Library/Application Support/Google/Chrome Canary/<profile>/Bookmarks` |
 | ego lite | `~/Library/Application Support/Citro Labs/ego lite/<profile>/Bookmarks` |
+| Yandex | `~/Library/Application Support/Yandex/YandexBrowser/<profile>/Bookmarks` |
 | Safari | `~/Library/Safari/Bookmarks.plist` |
 
 暂不支持（`detect` 会提示原因）：
