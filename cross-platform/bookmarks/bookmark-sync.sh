@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # 把 Chrome 书签同步到本机已安装的其他浏览器（Safari / Brave / Edge / Chromium /
-# Vivaldi / Opera / Chrome Canary）。纯自动，不需要人工确认，适合 crontab。
+# Vivaldi / Opera / Chrome Canary / ego lite）。纯自动，不需要人工确认，适合 crontab。
 #
 # 流程：
 #   1. 先比对，没有差异 → 直接退出，完全不打扰正在运行的浏览器。
@@ -148,7 +148,7 @@ run_python() {
 - Chrome 是唯一数据源，其余浏览器都是同步目标。
 - 每次运行自动探测本机安装了哪些浏览器，只同步「已安装 + 已有书签文件」的目标。
 - Safari 写 Bookmarks.plist；Chromium 系（Brave / Edge / Chromium / Vivaldi / Opera /
-  Chrome Canary）写各自的 Bookmarks JSON。
+  Chrome Canary / ego lite）写各自的 Bookmarks JSON。
 - 写入前按目标备份（保留最近 30 份），内容一致时跳过，退出码 0 表示无变化。
 
 用法
@@ -324,6 +324,13 @@ CHROMIUM_TARGETS = (
         "Google Chrome Canary",
         "Google/Chrome Canary",
         ("Google Chrome Canary.app",),
+    ),
+    ChromiumTarget(
+        "ego_lite",
+        "ego lite",
+        "ego lite",
+        "Citro Labs/ego lite",
+        ("ego lite.app",),
     ),
 )
 
